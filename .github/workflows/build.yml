@@ -1,24 +1,12 @@
 name: Build
 
-on:
-  push:
-    branches:
-      - main
-    tags-ignore:
-      - "**"
-  pull_request:
-    branches:
-      - main
-  repository_dispatch:
-    types:
-      - build
-
+on: push
 jobs:
   build:
     env:
       PUSH_CHANGES: n
     name: Build
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -78,7 +66,8 @@ jobs:
       - name: Build
         run: npm run-script production
       - name: Check changes
-        if: github.repository == 'mlocati/php-cs-fixer-configurator' && github.event_name != 'pull_request'
+        if: github.repository == 'mlocati/php-cs-fixer-configurator' && 
+          github.event_name != 'pull_request'
         run: |
           if test -z "$(git status --porcelain -- docs)"; then
             echo 'No changes detected in built app'
